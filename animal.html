@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help the Animals! — 15 tasks, Full-Body &amp; Beautiful Icons</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body {
+    font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #e0f7fa 0%, #fff9c4 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 15px;
+  }
+  .game {
+    width: 100%;
+    max-width: 860px;
+    background: #fffef8;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    padding: 20px;
+    position: relative;
+  }
+  h1 { text-align: center; color: #00695c; font-size: 24px; margin-bottom: 4px; }
+  .subtitle { text-align: center; color: #00897b; font-size: 14px; margin-bottom: 12px; }
+
+  .progress-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+  .progress-bar {
+    flex: 1; height: 16px; background: #e0f2f1; border-radius: 10px;
+    overflow: hidden; border: 2px solid #80cbc4;
+  }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #26a69a, #66bb6a);
+    transition: width 0.4s ease; border-radius: 8px;
+  }
+  .progress-text { font-weight: bold; color: #00695c; font-size: 15px; white-space: nowrap; }
+
+  /* СЦЕНА */
+  .scene {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    background: #f1f8e9;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 60px;
+    padding-bottom: 20px;
+    border: 3px dashed #aed581;
+    margin-bottom: 15px;
+    overflow: hidden;
+  }
+
+  /* ОБЛАЧКО-ПОДСКАЗКА С КРАСИВОЙ КАРТИНКОЙ */
+  .hint-bubble {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border: 4px solid #ffb703;
+    border-radius: 24px;
+    padding: 10px 22px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: floatBubble 2s ease-in-out infinite;
+  }
+  @keyframes floatBubble {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-6px); }
+  }
+  .hint-bubble svg { width: 58px; height: 58px; }
+  .hint-bubble .arrow {
+    font-size: 30px;
+    color: #ff6b00;
+    animation: arrowPulse 1s infinite;
+  }
+  @keyframes arrowPulse {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  .hint-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 16px 13px 0 13px;
+    border-style: solid;
+    border-color: #ffb703 transparent transparent transparent;
+  }
+
+  /* ХОЗЯИН И ЖИВОТНОЕ В ПОЛНЫЙ РОСТ */
+  .characters-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+    height: 100%;
+    padding-top: 70px;
+  }
+  .owner-box, .animal-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  .owner-svg { width: 130px; height: 230px; display: block; }
+  .animal-svg { width: 170px; height: 200px; display: block; cursor: pointer; transition: transform 0.2s; }
+  .animal-svg:hover { transform: scale(1.06); }
+  .animal-svg.happy { animation: bounce 0.6s ease; }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-22px) scale(1.08); }
+  }
+  .animal-svg.wiggling { animation: wiggle 0.45s ease; }
+  @keyframes wiggle {
+    0%,100% { transform: rotate(0); }
+    25% { transform: rotate(-6deg); }
+    75% { transform: rotate(6deg); }
+  }
+
+  .character-name {
+    font-size: 13px;
+    font-weight: bold;
+    color: #33691e;
+    background: rgba(255,255,255,0.85);
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-top: 4px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  /* СЛОВА ДЛЯ ПЕРЕТАСКИВАНИЯ */
+  .words-basket {
+    background: #fff8e1;
+    border: 3px dashed #ffb74d;
+    border-radius: 18px;
+    padding: 12px;
+    margin-bottom: 15px;
+  }
+  .words-title { font-size: 13px; color: #8d6e63; font-weight: bold; margin-bottom: 8px; text-align: center; }
+  .words-grid {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .word-item {
+    width: 120px;
+    height: 64px;
+    background: white;
+    border-radius: 14px;
+    border: 3px solid #ffb74d;
+    cursor: grab;
+    box-shadow: 0 4px 0 #e0a800;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    touch-action: none;
+  }
+  .word-item:hover { transform: translateY(-3px); box-shadow: 0 7px 0 #e0a800; }
+  .word-item.selected {
+    border-color: #4caf50;
+    box-shadow: 0 0 0 4px #a5d6a7, 0 4px 0 #2e7d32;
+  }
+  .word-item.dragging {
+    position: fixed;
+    z-index: 2000;
+    pointer-events: none;
+    opacity: 0.9;
+    transform: scale(1.1);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  }
+  .word-item[data-action="brush"] { color: #8d6e63; }
+  .word-item[data-action="walk"]  { color: #e53935; }
+  .word-item[data-action="wash"]  { color: #0288d1; }
+  .word-item[data-action="feed"]  { color: #388e3c; }
+  .word-item.placed-full { opacity: 0.3; pointer-events: none; }
+
+  /* ФРАЗА */
+  .sentence-builder {
+    background: #e0f2f1;
+    border-radius: 18px;
+    padding: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    font-size: 19px;
+    color: #00695c;
+    font-weight: bold;
+  }
+
+  .feedback {
+    margin-top: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    min-height: 26px;
+  }
+  .feedback.good { color: #2e7d32; }
+  .feedback.bad { color: #c62828; }
+
+  /* ФИНАЛ */
+  .finish-screen {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 1000; padding: 15px;
+  }
+  .finish-card {
+    background: #fffef8; border-radius: 25px; padding: 28px;
+    max-width: 460px; width: 100%; text-align: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .finish-card h2 { color: #00695c; font-size: 26px; margin-bottom: 10px; }
+  .finish-card .big-emoji { font-size: 80px; margin: 10px 0; }
+  .finish-card p { font-size: 17px; color: #455a64; margin-bottom: 15px; }
+  .finish-btn {
+    background: #4caf50; color: white; font-size: 18px; font-weight: bold;
+    padding: 12px 30px; border-radius: 15px; border: none; cursor: pointer;
+    box-shadow: 0 4px 0 #2e7d32; font-family: inherit;
+  }
+  .finish-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #2e7d32; }
+
+  @media (max-width: 600px) {
+    .scene { height: 330px; gap: 20px; }
+    .owner-svg { width: 95px; height: 170px; }
+    .animal-svg { width: 125px; height: 150px; }
+    .hint-bubble svg { width: 44px; height: 44px; }
+    .word-item { width: 92px; height: 54px; font-size: 17px; }
+    h1 { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="game">
+  <h1>🐾 Help the Animals! 🐾</h1>
+  <div class="subtitle">Look at the bubble, drag the right word to the animal and build the sentence!</div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText">1 / 15</div>
+  </div>
+
+  <div class="scene" id="scene">
+    <div class="hint-bubble" id="hintBubble">
+      <span id="hintIcon"></span>
+      <span class="arrow">⬇</span>
+    </div>
+    <div class="characters-row">
+      <div class="owner-box">
+        <div id="ownerSlot"></div>
+        <div class="character-name" id="ownerName">Girl</div>
+      </div>
+      <div class="animal-box">
+        <div id="animalSlot"></div>
+        <div class="character-name" id="animalName">Cat</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sentence-builder">
+    <span id="pronounSpan">I</span>
+    <span id="actionSpan" style="color:#bf360c;min-width:70px;text-align:center;">___</span>
+    <span>my</span>
+    <span id="animalWordSpan" style="color:#00695c;min-width:70px;text-align:center;">___</span>
+    <span>.</span>
+  </div>
+
+  <div class="words-basket">
+    <div class="words-title">📝 Drag the action word to the animal (or click word → animal):</div>
+    <div class="words-grid" id="wordsGrid"></div>
+  </div>
+
+  <div class="feedback" id="feedback"></div>
+</div>
+
+<script>
+// ============================================================
+// 1. КРАСИВЫЕ КАРТИНКИ ДЕЙСТВИЙ (SVG В ОБЛАЧКАХ)
+// ============================================================
+const HINT_SVG = {
+  // Щётка для чистки (brush) — красивая щётка с ручкой и зубчиками
+  brush: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <rect x="26" y="6" width="12" height="26" rx="4" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/>
+    <rect x="12" y="30" width="40" height="14" rx="5" fill="#a1887f" stroke="#5d4037" stroke-width="2"/>
+    <g fill="#6d4c41">
+      <rect x="16" y="44" width="4" height="12" rx="2"/>
+      <rect x="23" y="44" width="4" height="12" rx="2"/>
+      <rect x="30" y="44" width="4" height="12" rx="2"/>
+      <rect x="37" y="44" width="4" height="12" rx="2"/>
+      <rect x="44" y="44" width="4" height="12" rx="2"/>
+    </g>
+    <circle cx="32" cy="37" r="3" fill="#fff" opacity="0.5"/>
+  </svg>`,
+
+  // Поводок с ошейником (walk)
+  walk: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="22" cy="42" r="15" fill="none" stroke="#e53935" stroke-width="6"/>
+    <path d="M34 34 Q46 16 56 22" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="56" cy="22" r="5" fill="#b71c1c"/>
+    <circle cx="22" cy="42" r="8" fill="none" stroke="#ffcdd2" stroke-width="2"/>
+    <rect x="15" y="38" width="14" height="6" rx="3" fill="#ffd54f" stroke="#f57f17" stroke-width="1.5"/>
+  </svg>`,
+
+  // Мыло с пеной и пузырями (wash)
+  wash: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <rect x="10" y="28" width="44" height="24" rx="10" fill="#4fc3f7" stroke="#0288d1" stroke-width="2.5"/>
+    <rect x="14" y="32" width="36" height="8" rx="4" fill="#b3e5fc" opacity="0.8"/>
+    <circle cx="20" cy="20" r="7" fill="#e1f5fe" stroke="#81d4fa" stroke-width="1.5"/>
+    <circle cx="34" cy="14" r="9" fill="#e1f5fe" stroke="#81d4fa" stroke-width="1.5"/>
+    <circle cx="48" cy="20" r="6" fill="#e1f5fe" stroke="#81d4fa" stroke-width="1.5"/>
+    <circle cx="28" cy="24" r="4" fill="#fff"/>
+    <circle cx="42" cy="22" r="3" fill="#fff"/>
+  </svg>`,
+
+  // Миска с едой / яблоко и косточка (feed)
+  feed: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <path d="M32 10 C22 10 14 18 14 30 C14 44 22 54 32 54 C42 54 50 44 50 30 C50 18 42 10 32 10 Z" fill="#ef5350" stroke="#c62828" stroke-width="2.5"/>
+    <path d="M32 10 Q30 4 36 3" fill="none" stroke="#4e342e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 10 Q38 4 44 6" fill="none" stroke="#4e342e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 6 Q28 2 22 4" fill="#66bb6a" stroke="#2e7d32" stroke-width="1.5"/>
+    <ellipse cx="25" cy="24" rx="4" ry="6" fill="#fff" opacity="0.4"/>
+  </svg>`
+};
+
+// ============================================================
+// 2. 15 ЛОГИЧНЫХ ЗАДАНИЙ (БЕЗ СВИНКИ+РАСЧЁСКИ И Т.П.)
+// ============================================================
+const TASKS = [
+  { action: 'brush', animal: 'cat',   who: 'she' },
+  { action: 'walk',  animal: 'dog',   who: 'he' },
+  { action: 'wash',  animal: 'horse', who: 'she' },
+  { action: 'feed',  animal: 'fish',  who: 'he' },
+  { action: 'brush', animal: 'dog',   who: 'he' },
+  { action: 'feed',  animal: 'cat',   who: 'she' },
+  { action: 'wash',  animal: 'dog',   who: 'he' },
+  { action: 'feed',  animal: 'pig',   who: 'she' },
+  { action: 'walk',  animal: 'horse', who: 'he' },
+  { action: 'wash',  animal: 'cat',   who: 'she' },
+  { action: 'feed',  animal: 'bird',  who: 'he' },
+  { action: 'brush', animal: 'horse', who: 'she' },
+  { action: 'feed',  animal: 'hen',   who: 'he' },
+  { action: 'wash',  animal: 'bird',  who: 'she' },
+  { action: 'walk',  animal: 'cat',   who: 'he' }
+];
+
+// Названия животных и их хозяев
+const ANIMALS_INFO = {
+  cat:   { name: 'cat',   svg: animalCat() },
+  dog:   { name: 'dog',   svg: animalDog() },
+  horse: { name: 'horse', svg: animalHorse() },
+  fish:  { name: 'fish',  svg: animalFish() },
+  pig:   { name: 'pig',   svg: animalPig() },
+  bird:  { name: 'bird',  svg: animalBird() },
+  hen:   { name: 'hen',   svg: animalHen() }
+};
+
+const OWNER_GIRL = `<svg class="owner-svg" viewBox="0 0 130 230" xmlns="http://www.w3.org/2000/svg">
+  <!-- ноги -->
+  <rect x="48" y="170" width="12" height="42" rx="5" fill="#f5c6a5"/>
+  <rect x="70" y="170" width="12" height="42" rx="5" fill="#f5c6a5"/>
+  <rect x="44" y="210" width="20" height="10" rx="4" fill="#e91e63"/>
+  <rect x="66" y="210" width="20" height="10" rx="4" fill="#e91e63"/>
+  <!-- платье -->
+  <path d="M44 90 L86 90 L96 172 L34 172 Z" fill="#ec407a"/>
+  <!-- руки -->
+  <rect x="26" y="94" width="14" height="62" rx="7" fill="#f5c6a5"/>
+  <rect x="90" y="94" width="14" height="62" rx="7" fill="#f5c6a5"/>
+  <!-- шея -->
+  <rect x="58" y="70" width="14" height="22" fill="#f5c6a5"/>
+  <!-- голова -->
+  <ellipse cx="65" cy="48" rx="26" ry="28" fill="#f5c6a5"/>
+  <!-- волосы -->
+  <path d="M39 46 Q39 18 65 18 Q91 18 91 46 Q91 30 65 30 Q39 30 39 46 Z" fill="#6d4c41"/>
+  <path d="M39 46 Q32 80 42 100 L50 100 Q42 76 46 46 Z" fill="#6d4c41"/>
+  <path d="M91 46 Q98 80 88 100 L80 100 Q88 76 84 46 Z" fill="#6d4c41"/>
+  <!-- глаза -->
+  <circle cx="55" cy="48" r="3" fill="#222"/>
+  <circle cx="75" cy="48" r="3" fill="#222"/>
+  <circle cx="54" cy="46" r="1" fill="#fff"/>
+  <circle cx="74" cy="46" r="1" fill="#fff"/>
+  <!-- улыбка -->
+  <path d="M55 60 Q65 68 75 60" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- щёчки -->
+  <circle cx="48" cy="56" r="4" fill="#ffab91" opacity="0.6"/>
+  <circle cx="82" cy="56" r="4" fill="#ffab91" opacity="0.6"/>
+</svg>`;
+
+const OWNER_BOY = `<svg class="owner-svg" viewBox="0 0 130 230" xmlns="http://www.w3.org/2000/svg">
+  <!-- ноги / брюки -->
+  <rect x="48" y="150" width="14" height="60" rx="5" fill="#3949ab"/>
+  <rect x="68" y="150" width="14" height="60" rx="5" fill="#3949ab"/>
+  <rect x="44" y="208" width="22" height="10" rx="4" fill="#212121"/>
+  <rect x="64" y="208" width="22" height="10" rx="4" fill="#212121"/>
+  <!-- футболка -->
+  <rect x="42" y="86" width="46" height="68" rx="12" fill="#42a5f5"/>
+  <!-- руки -->
+  <rect x="26" y="90" width="14" height="60" rx="7" fill="#f5c6a5"/>
+  <rect x="90" y="90" width="14" height="60" rx="7" fill="#f5c6a5"/>
+  <!-- шея -->
+  <rect x="58" y="68" width="14" height="20" fill="#f5c6a5"/>
+  <!-- голова -->
+  <ellipse cx="65" cy="46" rx="26" ry="28" fill="#f5c6a5"/>
+  <!-- короткие волосы -->
+  <path d="M39 44 Q39 16 65 16 Q91 16 91 44 Q91 28 65 28 Q39 28 39 44 Z" fill="#4e342e"/>
+  <!-- глаза -->
+  <circle cx="55" cy="46" r="3" fill="#222"/>
+  <circle cx="75" cy="46" r="3" fill="#222"/>
+  <!-- улыбка -->
+  <path d="M55 58 Q65 66 75 58" fill="none" stroke="#c62828" stroke-width="2.5" stroke-linecap="round"/>
+</svg>`;
+
+// ============================================================
+// 3. ЖИВОТНЫЕ В ПОЛНЫЙ РОСТ (SVG)
+// ============================================================
+function animalCat() {
+  return `<svg class="animal-svg" viewBox="0 0 170 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- хвост -->
+    <path d="M120 130 Q155 100 150 60 Q142 58 138 72 Q140 105 112 124 Z" fill="#ffb74d" stroke="#e65100" stroke-width="3"/>
+    <!-- задние лапы -->
+    <ellipse cx="60" cy="175" rx="14" ry="12" fill="#ffb74d" stroke="#e65100" stroke-width="3"/>
+    <ellipse cx="110" cy="175" rx="14" ry="12" fill="#ffb74d" stroke="#e65100" stroke-width="3"/>
+    <!-- туловище -->
+    <ellipse cx="85" cy="130" rx="42" ry="46" fill="#ffb74d" stroke="#e65100" stroke-width="3"/>
+    <!-- грудка -->
+    <ellipse cx="85" cy="140" rx="24" ry="28" fill="#fff3e0" opacity="0.7"/>
+    <!-- передние лапы -->
+    <rect x="62" y="150" width="14" height="38" rx="7" fill="#ffb74d" stroke="#e65100" stroke-width="3"/>
+    <rect x="94" y="150" width="14" height="38" rx="7" fill="#ffb74d" stroke="#e65100" stroke-width="3"/>
+    <!-- голова -->
+    <circle cx="85" cy="66" r="40" fill="#ffb74d" stroke="#e65100" stroke-width="3"/>
+    <!-- уши -->
+    <path d="M52 44 L44 14 L72 32 Z" fill="#ffb74d" stroke="#e65100" stroke-width="3"/>
+    <path d="M118 44 L126 14 L98 32 Z" fill="#ffb74d" stroke="#e65100" stroke-width="3"/>
+    <path d="M56 40 L50 24 L66 34 Z" fill="#ffccbc"/>
+    <path d="M114 40 L120 24 L104 34 Z" fill="#ffccbc"/>
+    <!-- глаза -->
+    <ellipse cx="70" cy="64" rx="7" ry="9" fill="#fff" stroke="#222" stroke-width="2"/>
+    <ellipse cx="100" cy="64" rx="7" ry="9" fill="#fff" stroke="#222" stroke-width="2"/>
+    <circle cx="70" cy="65" r="4" fill="#222"/>
+    <circle cx="100" cy="65" r="4" fill="#222"/>
+    <circle cx="69" cy="63" r="1.5" fill="#fff"/>
+    <circle cx="99" cy="63" r="1.5" fill="#fff"/>
+    <!-- носик -->
+    <path d="M80 80 L85 86 L90 80 Z" fill="#e91e63"/>
+    <path d="M85 86 Q75 92 72 86" fill="none" stroke="#e65100" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M85 86 Q95 92 98 86" fill="none" stroke="#e65100" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- усы -->
+    <line x1="58" y1="82" x2="40" y2="78" stroke="#5d4037" stroke-width="2"/>
+    <line x1="58" y1="86" x2="40" y2="88" stroke="#5d4037" stroke-width="2"/>
+    <line x1="112" y1="82" x2="130" y2="78" stroke="#5d4037" stroke-width="2"/>
+    <line x1="112" y1="86" x2="130" y2="88" stroke="#5d4037" stroke-width="2"/>
+    <!-- полосы -->
+    <path d="M72 40 Q85 46 98 40" fill="none" stroke="#e65100" stroke-width="3" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function animalDog() {
+  return `<svg class="animal-svg" viewBox="0 0 170 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- хвост -->
+    <path d="M125 115 Q155 95 148 65 Q140 66 138 82 Q142 102 118 112 Z" fill="#a1887f" stroke="#5d4037" stroke-width="3"/>
+    <!-- лапы -->
+    <ellipse cx="56" cy="175" rx="16" ry="12" fill="#a1887f" stroke="#5d4037" stroke-width="3"/>
+    <ellipse cx="114" cy="175" rx="16" ry="12" fill="#a1887f" stroke="#5d4037" stroke-width="3"/>
+    <rect x="58" y="150" width="14" height="38" rx="7" fill="#a1887f" stroke="#5d4037" stroke-width="3"/>
+    <rect x="98" y="150" width="14" height="38" rx="7" fill="#a1887f" stroke="#5d4037" stroke-width="3"/>
+    <!-- туловище -->
+    <ellipse cx="85" cy="130" rx="45" ry="46" fill="#a1887f" stroke="#5d4037" stroke-width="3"/>
+    <!-- грудка -->
+    <ellipse cx="85" cy="138" rx="28" ry="30" fill="#efebe9" opacity="0.7"/>
+    <!-- голова -->
+    <circle cx="85" cy="66" r="40" fill="#a1887f" stroke="#5d4037" stroke-width="3"/>
+    <!-- морда -->
+    <ellipse cx="85" cy="84" rx="22" ry="16" fill="#efebe9" stroke="#5d4037" stroke-width="2.5"/>
+    <!-- уши висячие -->
+    <path d="M46 40 Q34 70 50 88 Q58 60 58 44 Z" fill="#6d4c41" stroke="#3e2723" stroke-width="3"/>
+    <path d="M124 40 Q136 70 120 88 Q112 60 112 44 Z" fill="#6d4c41" stroke="#3e2723" stroke-width="3"/>
+    <!-- глаза -->
+    <circle cx="70" cy="60" r="5" fill="#222"/>
+    <circle cx="100" cy="60" r="5" fill="#222"/>
+    <circle cx="68" cy="58" r="1.5" fill="#fff"/>
+    <circle cx="98" cy="58" r="1.5" fill="#fff"/>
+    <!-- нос -->
+    <ellipse cx="85" cy="78" rx="7" ry="5" fill="#222"/>
+    <!-- рот -->
+    <path d="M85 83 L85 92" stroke="#222" stroke-width="2.5"/>
+    <path d="M85 92 Q76 98 70 92" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M85 92 Q94 98 100 92" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- язык -->
+    <path d="M82 95 Q85 106 88 95 Z" fill="#ef5350"/>
+  </svg>`;
+}
+
+function animalHorse() {
+  return `<svg class="animal-svg" viewBox="0 0 170 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- хвост -->
+    <path d="M130 105 Q160 100 158 135 Q150 120 135 120 Z" fill="#6d4c41" stroke="#3e2723" stroke-width="3"/>
+    <!-- задние ноги -->
+    <rect x="100" y="135" width="14" height="58" rx="6" fill="#d7a86e" stroke="#8d6e63" stroke-width="3"/>
+    <rect x="116" y="135" width="14" height="58" rx="6" fill="#c8a165" stroke="#8d6e63" stroke-width="3"/>
+    <rect x="100" y="186" width="16" height="10" rx="4" fill="#4e342e"/>
+    <rect x="116" y="186" width="16" height="10" rx="4" fill="#4e342e"/>
+    <!-- туловище -->
+    <ellipse cx="88" cy="115" rx="52" ry="40" fill="#d7a86e" stroke="#8d6e63" stroke-width="3"/>
+    <!-- передние ноги -->
+    <rect x="40" y="135" width="14" height="58" rx="6" fill="#d7a86e" stroke="#8d6e63" stroke-width="3"/>
+    <rect x="58" y="135" width="14" height="58" rx="6" fill="#c8a165" stroke="#8d6e63" stroke-width="3"/>
+    <rect x="38" y="186" width="18" height="10" rx="4" fill="#4e342e"/>
+    <rect x="56" y="186" width="18" height="10" rx="4" fill="#4e342e"/>
+    <!-- шея -->
+    <path d="M44 80 L72 44 L92 60 L68 112 Z" fill="#d7a86e" stroke="#8d6e63" stroke-width="3"/>
+    <!-- голова -->
+    <ellipse cx="66" cy="48" rx="30" ry="20" fill="#d7a86e" stroke="#8d6e63" stroke-width="3" transform="rotate(-20 66 48)"/>
+    <!-- морда -->
+    <ellipse cx="48" cy="60" rx="18" ry="12" fill="#e0c088" stroke="#8d6e63" stroke-width="2.5"/>
+    <circle cx="40" cy="58" r="2.5" fill="#5d4037"/>
+    <circle cx="46" cy="63" r="2.5" fill="#5d4037"/>
+    <path d="M36 66 Q42 72 50 68" fill="none" stroke="#5d4037" stroke-width="2" stroke-linecap="round"/>
+    <!-- глаз -->
+    <circle cx="70" cy="42" r="5" fill="#222"/>
+    <circle cx="68" cy="40" r="1.5" fill="#fff"/>
+    <!-- ухо -->
+    <path d="M84 30 Q96 10 82 16 Z" fill="#c8a165" stroke="#8d6e63" stroke-width="2.5"/>
+    <!-- грива -->
+    <path d="M86 26 Q92 50 78 70 Q88 66 96 60 Q100 40 94 28 Z" fill="#4e342e"/>
+  </svg>`;
+}
+
+function animalFish() {
+  return `<svg class="animal-svg" viewBox="0 0 170 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- пузырьки -->
+    <circle cx="130" cy="40" r="6" fill="none" stroke="#4fc3f7" stroke-width="2"/>
+    <circle cx="142" cy="24" r="4" fill="none" stroke="#4fc3f7" stroke-width="2"/>
+    <circle cx="120" cy="20" r="3" fill="none" stroke="#4fc3f7" stroke-width="2"/>
+    <!-- хвост -->
+    <path d="M30 100 L2 70 L18 100 L2 130 Z" fill="#fb8c00" stroke="#e65100" stroke-width="3"/>
+    <!-- плавник верх -->
+    <path d="M80 50 Q100 24 120 58 Z" fill="#fb8c00" stroke="#e65100" stroke-width="3"/>
+    <!-- тело -->
+    <ellipse cx="92" cy="100" rx="60" ry="42" fill="#ffb74d" stroke="#e65100" stroke-width="3"/>
+    <!-- живот -->
+    <ellipse cx="100" cy="118" rx="38" ry="20" fill="#ffe0b2" opacity="0.7"/>
+    <!-- чешуя -->
+    <path d="M66 86 Q74 94 82 86 Q90 94 98 86 Q106 94 114 86" fill="none" stroke="#e65100" stroke-width="2" opacity="0.5"/>
+    <path d="M72 102 Q80 110 88 102 Q96 110 104 102" fill="none" stroke="#e65100" stroke-width="2" opacity="0.5"/>
+    <!-- глаз -->
+    <circle cx="128" cy="90" r="10" fill="#fff" stroke="#222" stroke-width="2.5"/>
+    <circle cx="130" cy="90" r="5" fill="#222"/>
+    <circle cx="128" cy="88" r="1.5" fill="#fff"/>
+    <!-- рот -->
+    <path d="M144 108 Q138 114 132 108" fill="none" stroke="#e65100" stroke-width="3" stroke-linecap="round"/>
+    <!-- нижний плавник -->
+    <path d="M86 138 Q96 158 110 138 Z" fill="#fb8c00" stroke="#e65100" stroke-width="3"/>
+  </svg>`;
+}
+
+function animalPig() {
+  return `<svg class="animal-svg" viewBox="0 0 170 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- кудрявый хвостик -->
+    <path d="M126 108 Q150 104 146 88 Q138 78 130 90 Q136 100 126 104" fill="none" stroke="#f48fb1" stroke-width="4" stroke-linecap="round"/>
+    <!-- ноги -->
+    <rect x="58" y="150" width="16" height="36" rx="6" fill="#f48fb1" stroke="#c2185b" stroke-width="3"/>
+    <rect x="96" y="150" width="16" height="36" rx="6" fill="#f48fb1" stroke="#c2185b" stroke-width="3"/>
+    <rect x="56" y="180" width="20" height="10" rx="4" fill="#c2185b"/>
+    <rect x="94" y="180" width="20" height="10" rx="4" fill="#c2185b"/>
+    <!-- туловище -->
+    <ellipse cx="85" cy="122" rx="48" ry="42" fill="#f8bbd0" stroke="#c2185b" stroke-width="3"/>
+    <!-- голова -->
+    <circle cx="85" cy="66" r="38" fill="#f8bbd0" stroke="#c2185b" stroke-width="3"/>
+    <!-- уши -->
+    <path d="M52 40 L42 14 L72 30 Z" fill="#f48fb1" stroke="#c2185b" stroke-width="3"/>
+    <path d="M118 40 L128 14 L98 30 Z" fill="#f48fb1" stroke="#c2185b" stroke-width="3"/>
+    <!-- глаза -->
+    <circle cx="70" cy="58" r="5" fill="#222"/>
+    <circle cx="100" cy="58" r="5" fill="#222"/>
+    <circle cx="68" cy="56" r="1.5" fill="#fff"/>
+    <circle cx="98" cy="56" r="1.5" fill="#fff"/>
+    <!-- пятачок -->
+    <ellipse cx="85" cy="82" rx="18" ry="12" fill="#f06292" stroke="#ad1457" stroke-width="2.5"/>
+    <circle cx="78" cy="82" r="3" fill="#ad1457"/>
+    <circle cx="92" cy="82" r="3" fill="#ad1457"/>
+    <!-- румянец -->
+    <circle cx="56" cy="72" r="6" fill="#f48fb1" opacity="0.6"/>
+    <circle cx="114" cy="72" r="6" fill="#f48fb1" opacity="0.6"/>
+  </svg>`;
+}
+
+function animalBird() {
+  return `<svg class="animal-svg" viewBox="0 0 170 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- жёрдочка/ветка -->
+    <rect x="20" y="176" width="130" height="12" rx="6" fill="#8d6e63" stroke="#5d4037" stroke-width="2"/>
+    <!-- лапки -->
+    <rect x="70" y="160" width="4" height="18" fill="#ff8a65"/>
+    <rect x="96" y="160" width="4" height="18" fill="#ff8a65"/>
+    <!-- хвост -->
+    <path d="M118 130 L156 146 L150 122 Z" fill="#4fc3f7" stroke="#0288d1" stroke-width="2.5"/>
+    <!-- туловище -->
+    <ellipse cx="88" cy="126" rx="36" ry="42" fill="#4fc3f7" stroke="#0288d1" stroke-width="3"/>
+    <!-- животик -->
+    <ellipse cx="82" cy="132" rx="22" ry="28" fill="#e1f5fe" opacity="0.8"/>
+    <!-- крыло -->
+    <path d="M100 112 Q130 100 126 132 Q112 128 102 122 Z" fill="#0288d1" stroke="#01579b" stroke-width="2.5"/>
+    <!-- голова -->
+    <circle cx="80" cy="66" r="30" fill="#4fc3f7" stroke="#0288d1" stroke-width="3"/>
+    <!-- клюв -->
+    <path d="M52 66 L30 74 L52 78 Z" fill="#ffb300" stroke="#ef6c00" stroke-width="2.5"/>
+    <!-- глаз -->
+    <circle cx="72" cy="60" r="6" fill="#fff" stroke="#222" stroke-width="2"/>
+    <circle cx="71" cy="60" r="3" fill="#222"/>
+    <circle cx="70" cy="58" r="1" fill="#fff"/>
+    <!-- хохолок -->
+    <path d="M84 38 Q90 18 98 30 Q94 34 92 40 Z" fill="#0288d1"/>
+  </svg>`;
+}
+
+function animalHen() {
+  return `<svg class="animal-svg" viewBox="0 0 170 200" xmlns="http://www.w3.org/2000/svg">
+    <!-- лапки -->
+    <path d="M68 160 L62 184 M68 160 L76 184 M68 160 L68 184" stroke="#f57f17" stroke-width="4" stroke-linecap="round"/>
+    <path d="M102 160 L96 184 M102 160 L110 184 M102 160 L102 184" stroke="#f57f17" stroke-width="4" stroke-linecap="round"/>
+    <!-- хвост -->
+    <path d="M116 110 Q156 80 150 56 Q132 66 126 86 Q122 100 116 110 Z" fill="#8d6e63" stroke="#4e342e" stroke-width="2.5"/>
+    <path d="M114 116 Q146 92 144 72 Q128 80 122 98 Z" fill="#a1887f" stroke="#4e342e" stroke-width="2.5"/>
+    <!-- туловище -->
+    <ellipse cx="86" cy="122" rx="42" ry="42" fill="#fff3e0" stroke="#8d6e63" stroke-width="3"/>
+    <!-- крыло -->
+    <path d="M86 110 Q108 106 108 130 Q96 138 86 134 Z" fill="#ffe0b2" stroke="#a1887f" stroke-width="2.5"/>
+    <!-- голова -->
+    <circle cx="70" cy="68" r="26" fill="#fff3e0" stroke="#8d6e63" stroke-width="3"/>
+    <!-- гребень -->
+    <path d="M58 44 Q58 28 66 34 Q70 24 76 34 Q84 26 84 44 Z" fill="#e53935" stroke="#b71c1c" stroke-width="2"/>
+    <!-- бородка -->
+    <path d="M50 82 Q46 94 54 92 Z" fill="#e53935"/>
+    <!-- клюв -->
+    <path d="M44 70 L24 74 L44 80 Z" fill="#ffb300" stroke="#ef6c00" stroke-width="2.5"/>
+    <!-- глаз -->
+    <circle cx="62" cy="64" r="5" fill="#222"/>
+    <circle cx="60" cy="62" r="1.5" fill="#fff"/>
+  </svg>`;
+}
+
+// ============================================================
+// 4. СОСТОЯНИЕ
+// ============================================================
+let shuffled = [];
+let currentIndex = 0;
+let currentTask = null;
+let score = 0;
+let roundActive = true;
+let selectedWord = null;
+
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
+const hintIcon = document.getElementById('hintIcon');
+const ownerSlot = document.getElementById('ownerSlot');
+const animalSlot = document.getElementById('animalSlot');
+const ownerName = document.getElementById('ownerName');
+const animalName = document.getElementById('animalName');
+const wordsGrid = document.getElementById('wordsGrid');
+const actionSpan = document.getElementById('actionSpan');
+const animalWordSpan = document.getElementById('animalWordSpan');
+const feedback = document.getElementById('feedback');
+const animalBox = animalSlot.parentElement;
+
+// ==== ЗВУК ====
+const audioCtx = window.AudioContext ? new (window.AudioContext || window.webkitAudioContext)() : null;
+function playTone(freq, duration, type = 'sine', vol = 0.15) {
+  if (!audioCtx) return;
+  try {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + duration);
+  } catch(e) {}
+}
+function playCorrect() { playTone(523, 0.12); setTimeout(() => playTone(659, 0.12), 100); setTimeout(() => playTone(784, 0.2), 200); }
+function playWrong() { playTone(220, 0.2, 'square'); setTimeout(() => playTone(180, 0.25, 'square'), 150); }
+function playWin() { [523, 659, 784, 1047, 784, 1047, 1319].forEach((n, i) => setTimeout(() => playTone(n, 0.3, 'sine', 0.2), i * 130)); }
+
+function speakPhrase(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+// ============================================================
+// 5. СТАРТ И ЗАДАНИЕ
+// ============================================================
+function startGame() {
+  shuffled = [...TASKS].sort(() => Math.random() - 0.5);
+  currentIndex = 0;
+  score = 0;
+  startTask();
+}
+
+function startTask() {
+  if (currentIndex >= shuffled.length) { showFinish(); return; }
+  roundActive = true;
+  currentTask = shuffled[currentIndex];
+  selectedWord = null;
+
+  // Хозяин в полный рост
+  ownerSlot.innerHTML = currentTask.who === 'she' ? OWNER_GIRL : OWNER_BOY;
+  ownerName.textContent = currentTask.who === 'she' ? 'Girl' : 'Boy';
+  document.getElementById('pronounSpan').textContent = 'I';
+
+  // Животное в полный рост
+  const an = ANIMALS_INFO[currentTask.animal];
+  animalSlot.innerHTML = an.svg;
+  animalName.textContent = an.name;
+  animalWordSpan.textContent = '___';
+  actionSpan.textContent = '___';
+
+  // Облачко с красивой SVG-картинкой
+  hintIcon.innerHTML = HINT_SVG[currentTask.action];
+
+  // 4 слова внизу
+  const allActions = ['brush', 'walk', 'wash', 'feed'].sort(() => Math.random() - 0.5);
+  wordsGrid.innerHTML = '';
+  allActions.forEach(act => {
+    const el = document.createElement('div');
+    el.className = 'word-item';
+    el.dataset.action = act;
+    el.textContent = act;
+    wordsGrid.appendChild(el);
+    setupWordEvents(el);
+  });
+
+  feedback.textContent = '';
+  feedback.className = 'feedback';
+  updateProgress();
+}
+
+function updateProgress() {
+  const p = (currentIndex / shuffled.length) * 100;
+  progressFill.style.width = p + '%';
+  progressText.textContent = `${currentIndex + 1} / ${shuffled.length}`;
+}
+
+// ============================================================
+// 6. DRAG & DROP СЛОВА / КЛИК
+// ============================================================
+function setupWordEvents(el) {
+  el.addEventListener('mousedown', (e) => {
+    if (!roundActive) return;
+    e.preventDefault();
+    startWordDrag(el, e.clientX, e.clientY);
+  });
+  el.addEventListener('touchstart', (e) => {
+    if (!roundActive) return;
+    e.preventDefault();
+    startWordDrag(el, e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: false });
+
+  el.addEventListener('click', () => {
+    if (!roundActive) return;
+    if (el.dataset.justDragged === 'true') { el.dataset.justDragged = 'false'; return; }
+    if (selectedWord === el) {
+      selectedWord.classList.remove('selected');
+      selectedWord = null;
+    } else {
+      document.querySelectorAll('.word-item').forEach(w => w.classList.remove('selected'));
+      selectedWord = el;
+      el.classList.add('selected');
+    }
+  });
+}
+
+function startWordDrag(el, x, y) {
+  const rect = el.getBoundingClientRect();
+  const dragOffX = x - rect.left;
+  const dragOffY = y - rect.top;
+
+  const clone = el.cloneNode(true);
+  clone.classList.add('dragging');
+  clone.style.left = rect.left + 'px';
+  clone.style.top = rect.top + 'px';
+  clone.style.width = rect.width + 'px';
+  document.body.appendChild(clone);
+
+  el.dataset.justDragged = 'true';
+  el.style.opacity = '0.35';
+
+  function move(ev) {
+    const cx = ev.touches ? ev.touches[0].clientX : ev.clientX;
+    const cy = ev.touches ? ev.touches[0].clientY : ev.clientY;
+    clone.style.left = (cx - dragOffX) + 'px';
+    clone.style.top = (cy - dragOffY) + 'px';
+
+    const ar = animalBox.getBoundingClientRect();
+    const over = cx >= ar.left && cx <= ar.right && cy >= ar.top && cy <= ar.bottom;
+    animalBox.classList.toggle('hover', over);
+  }
+
+  function end(ev) {
+    document.removeEventListener('mousemove', move);
+    document.removeEventListener('mouseup', end);
+    document.removeEventListener('touchmove', move);
+    document.removeEventListener('touchend', end);
+
+    const cx = ev.changedTouches ? ev.changedTouches[0].clientX : ev.clientX;
+    const cy = ev.changedTouches ? ev.changedTouches[0].clientY : ev.clientY;
+
+    const ar = animalBox.getBoundingClientRect();
+    const over = cx >= ar.left && cx <= ar.right && cy >= ar.top && cy <= ar.bottom;
+
+    clone.remove();
+    el.style.opacity = '';
+    animalBox.classList.remove('hover');
+
+    if (over) checkAnswer(el.dataset.action);
+  }
+
+  document.addEventListener('mousemove', move);
+  document.addEventListener('mouseup', end);
+  document.addEventListener('touchmove', move, { passive: false });
+  document.addEventListener('touchend', end);
+}
+
+// Клик по животному — если слово выбрано
+animalBox.addEventListener('click', () => {
+  if (!roundActive || !selectedWord) return;
+  const act = selectedWord.dataset.action;
+  selectedWord.classList.remove('selected');
+  selectedWord = null;
+  checkAnswer(act);
+});
+
+// ============================================================
+// 7. ПРОВЕРКА
+// ============================================================
+function checkAnswer(actionKey) {
+  if (!roundActive) return;
+  roundActive = false;
+
+  const animalNameStr = ANIMALS_INFO[currentTask.animal].name;
+
+  if (actionKey === currentTask.action) {
+    score++;
+    playCorrect();
+    actionSpan.textContent = actionKey;
+    animalWordSpan.textContent = animalNameStr;
+    feedback.textContent = `✅ Yes! I ${actionKey} my ${animalNameStr}.`;
+    feedback.className = 'feedback good';
+
+    animalBox.classList.add('happy');
+    speakPhrase(`I ${actionKey} my ${animalNameStr}`);
+
+    setTimeout(() => {
+      animalBox.classList.remove('happy');
+      currentIndex++;
+      startTask();
+    }, 1800);
+  } else {
+    playWrong();
+    feedback.textContent = `❌ Try again!`;
+    feedback.className = 'feedback bad';
+    roundActive = true;
+    animalBox.classList.add('wiggling');
+    setTimeout(() => animalBox.classList.remove('wiggling'), 450);
+  }
+}
+
+// ============================================================
+// 8. ФИНАЛ
+// ============================================================
+function showFinish() {
+  playWin();
+  const finish = document.createElement('div');
+  finish.className = 'finish-screen';
+  finish.innerHTML = `
+    <div class="finish-card">
+      <div class="big-emoji">🎉🐾</div>
+      <h2>Great job!</h2>
+      <p>You helped all the animals!<br>Correct on the first try: <b>${score} / ${shuffled.length}</b></p>
+      <button class="finish-btn" id="againBtn">Play again 🔁</button>
+    </div>
+  `;
+  document.body.appendChild(finish);
+  finish.querySelector('#againBtn').addEventListener('click', () => {
+    finish.remove();
+    startGame();
+  });
+}
+
+// Старт
+startGame();
+</script>
+</body>
+</html>
